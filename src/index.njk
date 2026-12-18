@@ -1,0 +1,121 @@
+---
+layout: base.njk
+eleventyComputed:
+  titolo: "{{ home.seo.titolo }}"
+  descrizione: "{{ home.seo.descrizione }}"
+  schema: |
+    {"@context":"https://schema.org","@type":"AccountingService","name":"{{ site.nome }}","description":"{{ home.seo.descrizione }}","url":"{{ site.url }}/","logo":"{{ site.url }}/assets/img/logo-colore.svg","image":"{{ site.url }}/assets/img/logo-colore.svg","telephone":"{{ site.telefono | tel }}","email":"{{ site.email }}","address":{"@type":"PostalAddress","streetAddress":"{{ site.indirizzo }}","postalCode":"{{ site.cap }}","addressLocality":"{{ site.citta }}","addressRegion":"{{ site.provincia }}","addressCountry":"IT"},"founder":{"@type":"Person","name":"{{ site.titolare }}","jobTitle":"{{ site.qualifica }}"},"areaServed":"{{ site.citta }}"}
+---
+{% set indirizzoCompleto = site.indirizzo + ", " + site.cap + " " + site.citta + " " + site.provincia %}
+
+<section class="apertura">
+  <div class="wrap apertura__in">
+    <div class="apertura__testo">
+      <p class="etichetta reveal">{{ home.apertura.etichetta }}</p>
+      <h1 class="reveal" style="--d:90ms">{{ home.apertura.titolo }}</h1>
+      <p class="apertura__lead reveal" style="--d:180ms">{{ home.apertura.testo }}</p>
+      <div class="azioni reveal" style="--d:270ms">
+        <a href="#contatti" class="btn">{{ home.apertura.pulsante }}</a>
+        <a href="tel:{{ site.telefono | tel }}" class="btn btn--contorno">Chiama {{ site.telefono }}</a>
+      </div>
+    </div>
+    <div class="apertura__visual reveal reveal--zoom" style="--d:200ms" aria-hidden="true">
+      <div class="apertura__pattern" data-profondita="0.12"></div>
+      <div class="apertura__alone" data-profondita="-0.06"></div>
+      <div class="apertura__cerchio" data-profondita="-0.1"><img src="/assets/img/g-orange.svg" alt="" width="150" height="150"></div>
+    </div>
+  </div>
+</section>
+
+<section id="servizi" class="sezione sezione--bianca">
+  <div class="wrap">
+    <div class="intestazione reveal">
+      <p class="etichetta">{{ home.servizi.etichetta }}</p>
+      <h2>{{ home.servizi.titolo }}</h2>
+    </div>
+    <ul class="servizi">
+      {% for s in home.servizi.elenco %}
+      <li class="servizio reveal" style="--d:{{ (loop.index0 % 3) * 90 }}ms">
+        <span class="punto" aria-hidden="true"></span>
+        <h3>{{ s.titolo }}</h3>
+        <p>{{ s.testo }}</p>
+      </li>
+      {% endfor %}
+    </ul>
+  </div>
+</section>
+
+<section id="metodo" class="sezione sezione--viola">
+  <img class="filigrana" src="/assets/img/g-orange.svg" alt="" aria-hidden="true" data-profondita="0.18">
+  <div class="wrap">
+    <div class="intestazione reveal">
+      <p class="etichetta etichetta--chiara">{{ home.metodo.etichetta }}</p>
+      <h2>{{ home.metodo.titolo }}</h2>
+    </div>
+    <ol class="metodo">
+      {% for m in home.metodo.elenco %}
+      <li class="reveal" style="--d:{{ loop.index0 * 110 }}ms">
+        <h3>{{ m.titolo }}</h3>
+        <p>{{ m.testo }}</p>
+      </li>
+      {% endfor %}
+    </ol>
+  </div>
+</section>
+
+<section id="studio" class="sezione">
+  <div class="wrap studio">
+    <div class="studio__foto reveal reveal--zoom">
+      <div class="studio__disco" aria-hidden="true" data-profondita="0.1"></div>
+      {% if home.studio.foto %}
+      <img src="{{ home.studio.foto }}" alt="Ritratto di {{ site.titolare }}" loading="lazy" width="560" height="640">
+      {% else %}
+      <div class="segnaposto"><img src="/assets/img/g-viola.svg" alt="" width="96" height="96"></div>
+      {% endif %}
+    </div>
+    <div class="studio__testo reveal" style="--d:120ms">
+      <p class="etichetta">{{ home.studio.etichetta }}</p>
+      <h2>{{ home.studio.titolo }}</h2>
+      {% for p in home.studio.paragrafi %}<p>{{ p }}</p>{% endfor %}
+    </div>
+  </div>
+</section>
+
+<section id="contatti" class="sezione sezione--bianca">
+  <div class="wrap contatti">
+    <div class="contatti__info reveal">
+      <p class="etichetta">{{ home.contatti.etichetta }}</p>
+      <h2>{{ home.contatti.titolo }}</h2>
+      <p class="contatti__lead">{{ home.contatti.testo }}</p>
+      <dl class="recapiti">
+        <div><dt>Indirizzo</dt><dd>{{ site.indirizzo }}, {{ site.cap }} {{ site.citta }} ({{ site.provincia }})</dd></div>
+        <div><dt>Telefono</dt><dd><a href="tel:{{ site.telefono | tel }}">{{ site.telefono }}</a> · <a href="tel:{{ site.cellulare | tel }}">{{ site.cellulare }}</a></dd></div>
+        <div><dt>Email</dt><dd><a href="mailto:{{ site.email }}">{{ site.email }}</a></dd></div>
+        <div><dt>Orari</dt><dd>{{ site.orari }}</dd></div>
+      </dl>
+      <div class="raggiungi">
+        <p class="raggiungi__titolo">Come raggiungerci</p>
+        <div class="raggiungi__link">
+          <a class="chip" href="https://www.google.com/maps/dir/?api=1&destination={{ indirizzoCompleto | enc }}" target="_blank" rel="noopener">Google Maps</a>
+          <a class="chip" href="https://maps.apple.com/?daddr={{ indirizzoCompleto | enc }}" target="_blank" rel="noopener">Apple Maps</a>
+          <a class="chip" href="https://waze.com/ul?q={{ indirizzoCompleto | enc }}&navigate=yes" target="_blank" rel="noopener">Waze</a>
+          <a class="chip chip--wa" href="https://wa.me/{{ site.whatsapp }}" target="_blank" rel="noopener">WhatsApp</a>
+        </div>
+      </div>
+    </div>
+
+    <form class="modulo reveal" style="--d:120ms" name="contatti" method="POST" action="/grazie/" data-netlify="true" netlify-honeypot="sito-web">
+      <input type="hidden" name="form-name" value="contatti">
+      <p class="nascosto"><label>Non compilare questo campo: <input name="sito-web" tabindex="-1" autocomplete="off"></label></p>
+      <div class="modulo__riga">
+        <label>Nome e cognome<input type="text" name="nome" autocomplete="name" required></label>
+        <label>Email<input type="email" name="email" autocomplete="email" required></label>
+      </div>
+      <label><span>Telefono <span class="facoltativo">(facoltativo)</span></span><input type="tel" name="telefono" autocomplete="tel"></label>
+      <label>Come possiamo aiutarti?<textarea name="messaggio" rows="5" required></textarea></label>
+      <label class="consenso"><input type="checkbox" name="consenso-privacy" value="si" required>
+        <span>Ho letto l'<a href="/privacy-policy/" target="_blank">informativa privacy</a> e acconsento al trattamento dei miei dati per ricevere una risposta.</span></label>
+      <button type="submit" class="btn btn--pieno">Invia richiesta</button>
+    </form>
+  </div>
+</section>

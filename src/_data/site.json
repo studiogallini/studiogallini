@@ -1,0 +1,24 @@
+{
+  "nome": "Studio Gallini",
+  "titolare": "Cristina Gallini",
+  "qualifica": "Commercialista",
+  "url": "https://www.studiogallini.it",
+  "descrizione": "Studio Gallini, commercialista a Luino: contabilità, dichiarazioni dei redditi, partite IVA e consulenza fiscale per privati, professionisti e imprese.",
+  "indirizzo": "Via G. Galilei 6",
+  "cap": "21016",
+  "citta": "Luino",
+  "provincia": "VA",
+  "telefono": "0332 537796",
+  "cellulare": "+39 335 6840471",
+  "whatsapp": "393356840471",
+  "email": "c.gallini@studiogallini.it",
+  "pec": "[indirizzo PEC]",
+  "piva": "[00000000000]",
+  "albo": "Iscritta all'ODCEC di Milano n° 8411",
+  "orari": "[Giorni e orari di apertura]",
+  "iubenda": {
+    "siteId": "",
+    "cookiePolicyId": "",
+    "lang": "it"
+  }
+}

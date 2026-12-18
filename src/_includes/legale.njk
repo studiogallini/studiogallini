@@ -1,0 +1,16 @@
+---
+layout: base.njk
+---
+<section class="sezione pagina-legale">
+  <div class="wrap wrap--stretto">
+    <p class="etichetta">{{ site.nome }}</p>
+    <h1>{{ intestazione }}</h1>
+    {% if site.iubenda.cookiePolicyId %}
+      {% set urlPolicy = "https://www.iubenda.com/privacy-policy/" + site.iubenda.cookiePolicyId + (percorsoIubenda or "") %}
+      <a href="{{ urlPolicy }}" class="iubenda-white no-brand iubenda-noiframe iubenda-embed iub-body-embed" title="{{ intestazione }}">{{ intestazione }}</a>
+      <script>(function (w,d) {var loader = function () {var s = d.createElement("script"), tag = d.getElementsByTagName("script")[0]; s.src="https://cdn.iubenda.com/iubenda.js"; tag.parentNode.insertBefore(s,tag);}; if(w.addEventListener){w.addEventListener("load", loader, false);}else if(w.attachEvent){w.attachEvent("onload", loader);}else{w.onload = loader;}})(window, document);</script>
+    {% else %}
+      {{ content | safe }}
+    {% endif %}
+  </div>
+</section>

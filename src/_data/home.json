@@ -1,0 +1,48 @@
+{
+  "seo": {
+    "titolo": "Studio Gallini · Commercialista a Luino",
+    "descrizione": "Studio Gallini, commercialista a Luino: contabilità, dichiarazioni dei redditi, partite IVA e consulenza fiscale per privati, professionisti e imprese."
+  },
+  "apertura": {
+    "etichetta": "Commercialista a Luino",
+    "titolo": "Non sei solo davanti a tasse e burocrazia.",
+    "testo": "Lo Studio Gallini accompagna privati, professionisti e imprese con competenza e vicinanza: ti seguiamo lungo tutto il percorso, non solo alle scadenze.",
+    "pulsante": "Prenota una consulenza"
+  },
+  "servizi": {
+    "etichetta": "Servizi",
+    "titolo": "Competenza fiscale, con un volto umano.",
+    "elenco": [
+      { "titolo": "Contabilità e bilancio", "testo": "Tenuta della contabilità ordinaria e semplificata, bilancio d'esercizio e adempimenti periodici." },
+      { "titolo": "Dichiarazioni dei redditi", "testo": "730, Redditi PF e SC, IRAP e IVA, con verifica di detrazioni e crediti d'imposta." },
+      { "titolo": "Partite IVA e forfettari", "testo": "Apertura della partita IVA, scelta del regime più adatto e assistenza continua." },
+      { "titolo": "Consulenza societaria", "testo": "Costituzione di società, rapporti tra soci e pianificazione fiscale per l'impresa." },
+      { "titolo": "Scadenze e adempimenti", "testo": "F24, versamenti e comunicazioni telematiche, con promemoria prima di ogni scadenza." },
+      { "titolo": "Consulenza fiscale", "testo": "Pareri su agevolazioni, bonus e operazioni specifiche, per decidere con i numeri davanti." }
+    ]
+  },
+  "metodo": {
+    "etichetta": "Come lavoriamo",
+    "titolo": "Non gestiamo solo numeri: accompagniamo le persone.",
+    "elenco": [
+      { "titolo": "Sicurezza", "testo": "Davanti a tasse e burocrazia non sei mai solo: ci siamo noi al tuo fianco." },
+      { "titolo": "Rassicurazione", "testo": "Scadenze e obblighi pianificati in anticipo, spiegati con parole semplici." },
+      { "titolo": "Presenza costante", "testo": "Non solo nei momenti critici, ma lungo tutto il percorso della tua attività." },
+      { "titolo": "Condivisione", "testo": "Lavoriamo con te, non solo per te: ogni scelta è chiara e condivisa." }
+    ]
+  },
+  "studio": {
+    "etichetta": "Lo studio",
+    "titolo": "Cristina Gallini",
+    "foto": "",
+    "paragrafi": [
+      "Commercialista iscritta all'Ordine dei Dottori Commercialisti e degli Esperti Contabili di Milano (n° 8411). Da [anni] anni affianca privati, professionisti e imprese del territorio di Luino.",
+      "Lo studio nasce da un'idea semplice: rendere vicino e chiaro un ambito spesso percepito come complesso e distante. Accoglienza, affidabilità ed empatia guidano ogni rapporto con il cliente."
+    ]
+  },
+  "contatti": {
+    "etichetta": "Contatti",
+    "titolo": "Parliamone insieme.",
+    "testo": "Raccontaci in due righe di cosa hai bisogno: ti rispondiamo entro un giorno lavorativo."
+  }
+}

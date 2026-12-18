@@ -1,0 +1,40 @@
+# Configurazione Netlify – Studio Gallini
+[build]
+  command = "npm run build"
+  publish = "_site"
+
+[build.environment]
+  NODE_VERSION = "22"
+
+# Chi arriva dall'indirizzo tecnico di Netlify viene portato sul dominio dello studio.
+# Sostituire NOME-SITO con il nome assegnato da Netlify (es. studiogallini.netlify.app).
+[[redirects]]
+  from = "https://NOME-SITO.netlify.app/*"
+  to = "https://www.studiogallini.it/:splat"
+  status = 301
+  force = true
+
+# Il dominio senza www porta alla versione con www
+[[redirects]]
+  from = "https://studiogallini.it/*"
+  to = "https://www.studiogallini.it/:splat"
+  status = 301
+  force = true
+
+[[headers]]
+  for = "/*"
+  [headers.values]
+    X-Content-Type-Options = "nosniff"
+    Referrer-Policy = "strict-origin-when-cross-origin"
+    X-Frame-Options = "SAMEORIGIN"
+    Permissions-Policy = "camera=(), microphone=(), geolocation=()"
+
+[[headers]]
+  for = "/assets/*"
+  [headers.values]
+    Cache-Control = "public, max-age=604800"
+
+[[headers]]
+  for = "/assets/fonts/*"
+  [headers.values]
+    Cache-Control = "public, max-age=31536000, immutable"

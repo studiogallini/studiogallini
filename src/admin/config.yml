@@ -1,0 +1,132 @@
+# Pannello di modifica dei contenuti – Studio Gallini
+# Accesso con account GitHub tramite il provider OAuth di Netlify.
+# Prima della pubblicazione sostituire NOME-UTENTE-GITHUB con l'account che ospita il repository.
+# Permette di provare il pannello in locale (attivo solo su localhost)
+local_backend: true
+
+backend:
+  name: github
+  repo: NOME-UTENTE-GITHUB/studiogallini
+  branch: main
+  commit_messages:
+    update: "Aggiornamento contenuti: {{slug}}"
+    uploadMedia: "Nuova immagine: {{path}}"
+    deleteMedia: "Immagine eliminata: {{path}}"
+
+locale: it
+site_url: https://www.studiogallini.it
+display_url: https://www.studiogallini.it
+logo_url: /assets/img/logo-colore.svg
+
+media_folder: src/assets/img/uploads
+public_folder: /assets/img/uploads
+
+collections:
+  - name: contenuti
+    label: Contenuti del sito
+    editor:
+      preview: false
+    files:
+      - name: home
+        label: Pagina principale
+        file: src/_data/home.json
+        fields:
+          - label: Google (titolo e descrizione nei risultati di ricerca)
+            name: seo
+            widget: object
+            collapsed: true
+            fields:
+              - { label: Titolo, name: titolo, widget: string, hint: "Ideale entro 60 caratteri" }
+              - { label: Descrizione, name: descrizione, widget: text, hint: "Ideale entro 155 caratteri" }
+
+          - label: Apertura
+            name: apertura
+            widget: object
+            fields:
+              - { label: Etichetta sopra il titolo, name: etichetta, widget: string }
+              - { label: Titolo principale, name: titolo, widget: string }
+              - { label: Testo, name: testo, widget: text }
+              - { label: Testo del pulsante, name: pulsante, widget: string }
+
+          - label: Servizi
+            name: servizi
+            widget: object
+            fields:
+              - { label: Etichetta, name: etichetta, widget: string }
+              - { label: Titolo della sezione, name: titolo, widget: string }
+              - label: Elenco dei servizi
+                name: elenco
+                widget: list
+                label_singular: servizio
+                summary: "{{fields.titolo}}"
+                max: 9
+                fields:
+                  - { label: Nome del servizio, name: titolo, widget: string }
+                  - { label: Descrizione, name: testo, widget: text }
+
+          - label: Come lavoriamo
+            name: metodo
+            widget: object
+            fields:
+              - { label: Etichetta, name: etichetta, widget: string }
+              - { label: Titolo della sezione, name: titolo, widget: string }
+              - label: Punti
+                name: elenco
+                widget: list
+                label_singular: punto
+                summary: "{{fields.titolo}}"
+                max: 4
+                fields:
+                  - { label: Titolo, name: titolo, widget: string }
+                  - { label: Testo, name: testo, widget: text }
+
+          - label: Lo studio
+            name: studio
+            widget: object
+            fields:
+              - { label: Etichetta, name: etichetta, widget: string }
+              - { label: Titolo (nome), name: titolo, widget: string }
+              - { label: Foto, name: foto, widget: image, required: false, choose_url: false, hint: "Foto verticale, almeno 1000 px di larghezza, in JPG o WebP" }
+              - label: Paragrafi
+                name: paragrafi
+                widget: list
+                label_singular: paragrafo
+                field: { label: Paragrafo, name: paragrafo, widget: text }
+
+          - label: Contatti
+            name: contatti
+            widget: object
+            fields:
+              - { label: Etichetta, name: etichetta, widget: string }
+              - { label: Titolo, name: titolo, widget: string }
+              - { label: Testo, name: testo, widget: text }
+
+      - name: studio
+        label: Dati dello studio (recapiti, orari, dati legali)
+        file: src/_data/site.json
+        fields:
+          - { label: Nome dello studio, name: nome, widget: string }
+          - { label: Titolare, name: titolare, widget: string }
+          - { label: Qualifica, name: qualifica, widget: string }
+          - { label: Indirizzo (via e numero), name: indirizzo, widget: string }
+          - { label: CAP, name: cap, widget: string }
+          - { label: Città, name: citta, widget: string }
+          - { label: Provincia (sigla), name: provincia, widget: string }
+          - { label: Telefono fisso, name: telefono, widget: string }
+          - { label: Cellulare, name: cellulare, widget: string }
+          - { label: Numero WhatsApp (con 39 davanti, senza spazi né +), name: whatsapp, widget: string }
+          - { label: Email, name: email, widget: string }
+          - { label: PEC, name: pec, widget: string }
+          - { label: Partita IVA, name: piva, widget: string }
+          - { label: Iscrizione all'Albo, name: albo, widget: string }
+          - { label: Orari di apertura, name: orari, widget: string }
+          - { label: Indirizzo del sito, name: url, widget: hidden }
+          - { label: Descrizione predefinita, name: descrizione, widget: hidden }
+          - label: iubenda (riservato al webmaster)
+            name: iubenda
+            widget: object
+            collapsed: true
+            fields:
+              - { label: Site ID, name: siteId, widget: string, required: false }
+              - { label: Cookie Policy ID, name: cookiePolicyId, widget: string, required: false }
+              - { label: Lingua, name: lang, widget: hidden }
