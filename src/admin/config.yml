@@ -6,7 +6,7 @@ local_backend: true
 
 backend:
   name: github
-    repo: studiogallini/studiogallini
+  repo: studiogallini/studiogallini
   branch: main
   commit_messages:
     update: "Aggiornamento contenuti: {{slug}}"
