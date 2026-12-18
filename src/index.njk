@@ -96,10 +96,19 @@ eleventyComputed:
       <div class="raggiungi">
         <p class="raggiungi__titolo">Come raggiungerci</p>
         <div class="raggiungi__link">
-          <a class="chip" href="https://www.google.com/maps/dir/?api=1&destination={{ indirizzoCompleto | enc }}" target="_blank" rel="noopener">Google Maps</a>
-          <a class="chip" href="https://maps.apple.com/?daddr={{ indirizzoCompleto | enc }}" target="_blank" rel="noopener">Apple Maps</a>
-          <a class="chip" href="https://waze.com/ul?q={{ indirizzoCompleto | enc }}&navigate=yes" target="_blank" rel="noopener">Waze</a>
+          <a class="btn btn--contorno" id="indicazioni" data-indirizzo="{{ indirizzoCompleto }}" href="https://www.google.com/maps/dir/?api=1&destination={{ indirizzoCompleto | enc }}" target="_blank" rel="noopener">Indicazioni stradali</a>
           <a class="chip chip--wa" href="https://wa.me/{{ site.whatsapp }}" target="_blank" rel="noopener">WhatsApp</a>
+        </div>
+        <script>
+          // Un solo pulsante: su Android il telefono chiede con quale app aprire (Maps, Waze...),
+          // su iPhone apre l'app di navigazione predefinita, su computer Google Maps nel browser.
+          (function () {
+            var a = document.getElementById('indicazioni'), q = encodeURIComponent(a.dataset.indirizzo), ua = navigator.userAgent;
+            var ios = /iPhone|iPad|iPod/i.test(ua) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+            if (/Android/i.test(ua)) { a.href = 'geo:0,0?q=' + q; a.removeAttribute('target'); }
+            else if (ios) { a.href = 'https://maps.apple.com/?daddr=' + q; a.removeAttribute('target'); }
+          })();
+        </script>
         </div>
       </div>
     </div>
